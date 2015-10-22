@@ -6,13 +6,13 @@ Each leveldb database is stored in a directory. config/local.js should contain t
 
 In the examples here, there are two tissues (blood, kidney) stored in the database. Blood has two children (B-cells, T-cells).
 
-There are two different kinds of entries in the cell type database. Type 1 entry keys start with an "!" and store the names and children of tissues. The children, when present, can be different cell types (e.g. B-cells for blood) or "subtissues" (e.g. prefrontal cortex for brain). Type 2 keys store the data for each gene for each tissue and cell type: average expression, standard deviation, p-value and AUC.
+There are two different kinds of entries in the cell type database. Type 1 entry keys start with an "!" and store the names, number of samples, and children of tissues. The children, when present, can be different cell types (e.g. B-cells for blood) or "subtissues" (e.g. prefrontal cortex for brain). Type 2 keys store the data for each gene for each tissue and cell type: average expression, standard deviation, p-value and AUC.
 
 **Example of a type 1 entry:**
 
 key: !RNASEQ!CELLTYPE
 
-value (stored as JSON): [{name: 'Blood', children: ['B-cells', 'T-cells']}, {name: 'Kidney'}]
+value (stored as JSON): [{name: 'Blood', numSamples: 3214, children: [{name: 'B-cells', numSamples: 321}, {name: 'T-cells', numSamples: 567}]}, {name: 'Kidney', numSamples: 567}]
 
 **Examples of a type 2 entry:**
 
