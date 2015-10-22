@@ -11,19 +11,23 @@ There are two different kinds of entries in the cell type database. Type 1 entry
 **Example of a type 1 entry:**
 
 key: !RNASEQ!CELLTYPE
+
 value (stored as JSON): [{name: 'Blood', children: ['B-cells', 'T-cells']}, {name: 'Kidney'}]
 
 **Examples of a type 2 entry:**
 
 key: RNASEQ!ENSG00000000003!CELLTYPE!AVG
+
 value (stored as binary / raw byte array): [a1, a2, a3, a4]
 where a1 is an average expression value for blood, a2 for B-cells, a3 for T-cells and a4 for kidney
 
 key: RNASEQ!ENSG00000000003!CELLTYPE!STDEV
+
 value (stored as binary / raw byte array): [s1, s2, s3, s4]
 where s1 is a standard deviation for blood, s2 for B-cells, s3 for T-cells and s4 for kidney
 
 key: RNASEQ!ENSG00000000003!CELLTYPE!P
+
 value (stored as binary / raw byte array): [p1, p2, p3, p4]
 where p1 is a p-value for blood, p2 for B-cells, p3 for T-cells and p4 for kidney
 
