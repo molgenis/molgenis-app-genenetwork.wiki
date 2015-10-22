@@ -6,13 +6,18 @@ Each leveldb database is stored in a directory. config/local.js should contain t
 
 In the examples here, there are two tissues (blood, kidney) stored in the database. Blood has two children (B-cells, T-cells).
 
-There are two different kinds of entries in the cell type database. Type 1 entry keys start with an "!" and store the names, number of samples, and children of tissues. The children, when present, can be different cell types (e.g. B-cells for blood) or "subtissues" (e.g. prefrontal cortex for brain). Type 2 keys store the data for each gene for each tissue and cell type: average expression, standard deviation, p-value and AUC.
+There are two different kinds of entries in the cell type database. Type 1 entry keys start with an "!" and store the names, number of samples, and children of tissues. The children, when present, can be different cell types (e.g. B-cells for blood) or "subtissues" (e.g. prefrontal cortex for brain). Type 2 entry keys store the data for each gene for each tissue and cell type: average expression, standard deviation, p-value and AUC.
 
 **Example of a type 1 entry:**
 
 key: !RNASEQ!CELLTYPE
 
-value (stored as JSON): [{name: 'Blood', numSamples: 3214, children: [{name: 'B-cells', numSamples: 321}, {name: 'T-cells', numSamples: 567}]}, {name: 'Kidney', numSamples: 567}]
+value (stored as JSON): `[  
+    {name: 'Blood', numSamples: 3214, children: [  
+      {name: 'B-cells', numSamples: 321},  
+      {name: 'T-cells', numSamples: 567}  
+    ]},  
+    {name: 'Kidney', numSamples: 567}]`
 
 **Examples of a type 2 entry:**
 
@@ -35,4 +40,4 @@ key: RNASEQ!ENSG00000000003!CELLTYPE!AUC
 value (stored as binary / raw byte array): [a1, a2, a3, a4]
 where a1 is an area under the curve (AUC) value for blood, a2 for B-cells, a3 for T-cells and a4 for kidney
 
-The order of the values correspond to the order of the corresponding type 1 values.
+The order of the type 2 values correspond to the order of the type 1 values.
