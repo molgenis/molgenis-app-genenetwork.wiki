@@ -1,7 +1,7 @@
-Gene Network is a web application for scientists who are interested in:
+Gene Network is a web application created in the department of genetics in University Medical Center Groningen. It has been made for scientists who are interested in:
 
 * In which pathways or phenotypes genes are involved
-* In which tissues and cell types genes are expressed in
+* In which tissues and cell types genes are expressed
 * What kind of co-regulation networks disease genes form and which pathways are enriched among them
 * Which genes might be culprits for a patient's illness
 
