@@ -17,7 +17,7 @@ This page describes the codebase / directory structure. S stands for server-side
    |B---js # Non-React JavaScript utilities
    |C-----dependencies # sails.io.js for WebSockets
    |B-----sort # Sorting algorithms
-   |C---jsx # JSX (React) JavaScript
+   |C---jsx # JSX (React) JavaScript, user interface code
    |-----ReactComponents # All React components in the user interface
    |-------Gene # Components related to the gene page
    |C---styles # CSS styles
