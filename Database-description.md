@@ -2,9 +2,29 @@ Gene Network uses [leveldb](http://leveldb.org/) for storing numerical data such
 
 Each leveldb database is stored in a directory. config/local.js should contain the locations of the directories corresponding to the databases.
 
+### Gene-to-prediction database
+
+Entry keys in the gene-to-prediction database store the indices of annotated terms (indices are 16-bit big-endian unsigned integers) for a gene, or prediction Z-scores of a gene for each term in an external resource (such as Reactome or Human Phenotype Ontology). 16-bit big-endian unsigned integers are used to encode the Z-scores. This formula converts an encoded Z-score integer to an actual Z-score:
+```
+Z_actual = (Z_uint16be - 32768) / 1000
+```
+so effectively the Z-scores are stored with three decimal places and the supported range is from -32.768 to 32.767. Smaller or bigger values should be capped.
+
+**Example of an entry:**
+
+key: `!RNASEQ!ANNOTATIONS!ENSG00000000419!REACTOME`
+
+value (stored as a buffer of unsigned 16-bit integers): `[i1, i2, ...]`
+where i1 is the index of the first Reactome pathway annotated to the gene and i2 is the index of the second Reactome pathway annotated to the gene
+
+key: `RNASEQ!PREDICTIONS!ENSG00000000419!REACTOME`
+
+value (stored as a buffer of unsigned 16-bit integers): `[z0, z1, ..., zX]`
+where z0 is the encoded prediction Z-score of the Reactome pathway with index 0 and X is the total number of Reactome pathways - 1
+
 ### Term-to-prediction database
 
-There are two different kinds of entries in the term-to-prediction database. Type 1 entry keys start with an "!" and store information about pathways or phenotypes (which are referred to as *terms*) in an external resource (such as Reactome or Human Phenotype Ontology). Type 1 entry keys have JSON values and each value is an array of JavaScript objects describing the terms. Type 2 entry keys store the indices of annotated genes (indices are 16-bit big-endian unsigned integers, which works as long as there are less than 65,537 genes) for each term, or prediction Z-scores for each gene. 16-bit big-endian unsigned integers are used to encode the Z-scores. This formula converts an encoded Z-score integer to an actual Z-score:
+There are two different kinds of entries in the term-to-prediction database. Type 1 entry keys start with an "!" and store information about pathways or phenotypes (which are referred to as *terms*) in an external resource (such as Reactome or Human Phenotype Ontology). Type 1 entry keys have JSON values and each value is an array of JavaScript objects describing the terms for a particular resource. Type 2 entry keys store the indices of annotated genes (indices are 16-bit big-endian unsigned integers) for a term, or prediction Z-scores of a term for each gene. 16-bit big-endian unsigned integers are used to encode the Z-scores. This formula converts an encoded Z-score integer to an actual Z-score:
 ```
 Z_actual = (Z_uint16be - 32768) / 1000
 ```
